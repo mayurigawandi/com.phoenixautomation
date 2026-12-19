@@ -23,22 +23,12 @@ public class ConfigManager {
 		System.out.println("-----------------Env-----------------"+env);
 		
 	switch("env") {
-	case "qa":
-		if(env=="qa") {
-			path="config/config.qa.properties";
-			break;
-		}
-		case "dev":
-			if(env=="dev") {
-				path="config/config.dev.properties";
-				break;
-				}
-		default:
-			path="config/config"
-					+ ".properties";
-			break;
-	
-	}
+		case "qa" -> path="config/config.qa.properties"; //Introduce the Arrow operator to concise the code 
+		
+		case "dev"-> path="config/config.dev.properties";
+			
+		default -> path="config/config.properties";
+			}
 		
 		InputStream input = Thread.currentThread().getContextClassLoader().getResourceAsStream(path);
 		if(input==null) {
