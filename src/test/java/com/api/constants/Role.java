@@ -1,5 +1,5 @@
 package com.api.constants;
 
 public enum Role {
-FD,SUP,ENG,QC
+	FD, SUP, ENG, QC
 }

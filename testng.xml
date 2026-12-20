@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="Phoenix API Test Suite ">
+	<test name="Inwarranty Flow Test">
+		<classes>
+			<class name="com.api.tests.LoginApiTest" />
+			<class name="com.api.tests.UserDetailsApiTests" />
+			<class name="com.api.tests.CountApiTest" />
+			<class name="com.api.tests.MasterApiTest" />
+		</classes>
+	</test>
+</suite>
