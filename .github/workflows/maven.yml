@@ -21,7 +21,7 @@ on:
         description: "Environment"
         type: choice
         options: [qa,dev,uat]
-        default: qa
+        default: dev
         required: true
       suiteXmlFile:
         description: "TestNG Xml File"
