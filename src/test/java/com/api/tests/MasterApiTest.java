@@ -10,6 +10,7 @@ import org.testng.annotations.Test;
 import com.api.constants.Role;
 import com.api.utils.AuthTokenProvider;
 import com.api.utils.ConfigManager;
+import com.api.utils.SpecUtil;
 
 import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -17,14 +18,10 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 public class MasterApiTest {
 	@Test
 	public void verifyMasterApiTest() throws IOException {
-		given().baseUri(ConfigManager.readProperty("BASE_URI"))// baseuri is helper method
-		.header("Authorization", AuthTokenProvider.getToken(Role.FD))// raw header
-		.contentType(ContentType.JSON).and()// just readability conjuction
-		.log().uri()// log our request section uri
-		.log().headers().log().method().when()// its our action
+		given().spec(SpecUtil.requestSpecWithAuth(Role.FD)).when()// its our action
 		.post("/v1/master")// for post request default content type as application/formencoded
 		.then()// validatable response means something can be asserted
-		.log().all().statusCode(200).time(Matchers.lessThan(1000L))// L means long value
+		.spec(SpecUtil.responseSpec())
 		.body("message", Matchers.equalTo("Success"))// message key storing the value as success or not
 		.body("data", Matchers.notNullValue()).body("data", Matchers.hasKey("mst_oem"))
 		.body("data", Matchers.hasKey("mst_model")).body("$", Matchers.hasKey("data"))// $ is used for the outer
@@ -40,14 +37,10 @@ public class MasterApiTest {
 
 	@Test
 	public void invalidTokenMasterApiTest() throws IOException {
-		given().baseUri(ConfigManager.readProperty("BASE_URI"))// baseuri is helper method
-		.header("Authorization", "")// passed the empty token
-		.contentType(ContentType.JSON).and()// just readability conjuction
-		.log().uri()// log our request section uri
-		.log().headers().log().method().when()// its our action
+		given().spec(SpecUtil.requestSpec()).when()// its our action
 		.post("/v1/master")// for post request default content type as application/formencoded
 		.then()// validatable response means something can be asserted
-		.log().all().statusCode(401);
+		.spec(SpecUtil.responseSpec_TEXT(401));
 	}
 
 }
